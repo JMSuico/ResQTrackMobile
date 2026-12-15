@@ -8,10 +8,10 @@ export interface PortalPreset {
 }
 
 export const PORTAL_PRESETS: readonly PortalPreset[] = [
-  { id: 'lan-civilian', label: 'LAN Civilian (:1998)', baseUrl: 'http://192.168.254.131:1998' },
   { id: 'usb-civilian', label: 'USB Civilian (localhost:1998)', baseUrl: 'http://localhost:1998' },
-  { id: 'lan-responder', label: 'LAN Responder (:1997)', baseUrl: 'http://192.168.254.131:1997' },
-  { id: 'usb-responder', label: 'USB Responder (localhost:1997)', baseUrl: 'http://localhost:1997' }
+  { id: 'lan-civilian', label: 'LAN Civilian (:1998)', baseUrl: 'http://192.168.254.131:1998' },
+  { id: 'usb-responder', label: 'USB Responder (localhost:1997)', baseUrl: 'http://localhost:1997' },
+  { id: 'lan-responder', label: 'LAN Responder (:1997)', baseUrl: 'http://192.168.254.131:1997' }
 ];
 
 const BLOCKED_AUTH_PATHS = new Set(['/', '/home', '/landing', '/register', '/register.html']);

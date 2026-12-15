@@ -64,10 +64,16 @@ export const NativeWebViewFrame: FC<PortalFrameProps> = ({
             onAuthRouteChange(isAuthenticatedPortalRoute(navState.url));
           }
         }}
+        onLoadProgress={({ nativeEvent }) => {
+          if (nativeEvent.progress >= 0.55) {
+            onLoadingChange(false);
+          }
+        }}
         onMessage={(event) => {
           try {
             const parsed = JSON.parse(event.nativeEvent.data) as { type?: string; href?: string };
             if (parsed.type === 'ROUTE_SYNC' && typeof parsed.href === 'string') {
+              onLoadingChange(false);
               onAuthRouteChange(isAuthenticatedPortalRoute(parsed.href));
             }
           } catch {
@@ -86,10 +92,9 @@ export const NativeWebViewFrame: FC<PortalFrameProps> = ({
       />
 
       {isLoading && !loadError && (
-        <View style={styles.overlay}>
-          <ActivityIndicator size="large" color="#670626" />
+        <View style={styles.loadingPill} pointerEvents="none">
+          <ActivityIndicator size="small" color="#670626" />
           <Text style={styles.statusText}>Connecting to ResQTrack...</Text>
-          <Text style={styles.urlHint}>{signInUrl}</Text>
         </View>
       )}
 
@@ -125,9 +130,24 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 10
   },
+  loadingPill: {
+    position: 'absolute',
+    top: 10,
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#FFFBF7',
+    borderWidth: 1,
+    borderColor: '#D8C1B5',
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    elevation: 4
+  },
   statusText: {
     color: '#670626',
-    fontSize: 15,
+    fontSize: 13,
     fontWeight: '700'
   },
   errorTitle: {
